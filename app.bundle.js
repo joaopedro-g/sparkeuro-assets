@@ -39,12 +39,14 @@ return 'page';
 }
 function $(s, r) { return (r || D).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
-function headerHTML() {
-return '<div class="cb-bar" role="region" aria-label="Announcements">' +
+function barHTML() {
+return '<div class="cb-bar__track">' +
 '<span class="cb-bar__msg is-on">' + tx('topo.aviso1') + '</span>' +
 '<span class="cb-bar__msg">' + tx('topo.aviso2') + '</span>' +
-'<span class="cb-bar__msg">' + tx('topo.aviso3') + '</span></div>' +
-'<div class="cb-wrap cb-nav"><a class="cb-logo" href="/" aria-label="SPARK EURO home">' + LOGO_TXT + '</a>' +
+'<span class="cb-bar__msg">' + tx('topo.aviso3') + '</span></div>';
+}
+function headerHTML() {
+return '<div class="cb-wrap cb-nav"><a class="cb-logo" href="/" aria-label="SPARK EURO home">' + LOGO_TXT + '</a>' +
 '<nav class="cb-nav__links" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + esc(n[1]) + '">' + esc(n[0]) + '</a>'; }).join('') + '</nav>' +
 '<div class="cb-nav__tools"><a href="/account/my-orders">Account</a><a href="/cart-page">Bag</a></div></div>';
 }
@@ -80,8 +82,12 @@ var title = m[0].indexOf('.') > -1 ? cv(m[0], 0) : m[0];
 return '<section class="cb-sec cb-sec--col"><div class="cb-wrap cb-doc"><h1 class="cb-h1">' + esc(title) + '</h1>' + paras(m[1]) + '</div></section>';
 }
 function mount() {
+if (!$('#cb-bar')) {
+var bar = D.createElement('div'); bar.id = 'cb-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Announcements'); bar.innerHTML = barHTML(); D.body.insertBefore(bar, D.body.firstChild);
+}
 if (!$('#cb-header')) {
-var hd = D.createElement('header'); hd.id = 'cb-header'; hd.innerHTML = headerHTML(); D.body.insertBefore(hd, D.body.firstChild);
+var hd = D.createElement('header'); hd.id = 'cb-header'; hd.innerHTML = headerHTML(); D.body.insertBefore(hd, D.body.firstChild.nextSibling);
+var sp = D.createElement('div'); sp.id = 'cb-spacer'; D.body.insertBefore(sp, hd.nextSibling);
 }
 var r = route();
 var main = $('#cb-main') || D.createElement('main');

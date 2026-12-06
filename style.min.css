@@ -449,3 +449,6 @@ html.cb-scrolled #cb-header .cb-logo img{height:42px}
 html.cb-on [data-hook="product-title"] .cb-tagline{font-size:9.5px!important;margin-top:6px}
 html.cb-on [data-hook="description"],html.cb-on [data-hook="description"] *{font-size:12.5px!important;line-height:1.7!important}
 }
+.cb-logo__txt{font-family:var(--cb-serif);font-size:30px;font-weight:500;letter-spacing:.3em;color:var(--cb-ink);text-transform:uppercase;line-height:1}
+@media (max-width:767px){.cb-logo__txt{font-size:20px;letter-spacing:.22em}
+}
