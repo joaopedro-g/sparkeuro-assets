@@ -452,3 +452,9 @@ html.cb-on [data-hook="description"],html.cb-on [data-hook="description"] *{font
 .cb-logo__txt{font-family:var(--cb-serif);font-size:30px;font-weight:500;letter-spacing:.3em;color:var(--cb-ink);text-transform:uppercase;line-height:1}
 @media (max-width:767px){.cb-logo__txt{font-size:20px;letter-spacing:.22em}
 }
+html.cb-on #cb-main h1,html.cb-on #cb-main h2,html.cb-on #cb-main h3{font-family:var(--cb-serif)!important;font-weight:500!important;color:var(--cb-ink)!important;letter-spacing:-.005em!important;line-height:1.06!important}
+html.cb-on #cb-main p,html.cb-on #cb-main a,html.cb-on #cb-main span,html.cb-on #cb-main small,html.cb-on #cb-header,html.cb-on #cb-header a,html.cb-on #cb-footer,html.cb-on #cb-footer a,html.cb-on #cb-bar{font-family:var(--cb-sans)!important}
+html.cb-on #cb-header a,html.cb-on #cb-footer a{color:inherit;text-decoration:none}
+html.cb-on #cb-header .cb-nav__tools a{color:var(--cb-ink)!important}
+.cb-nav__tools{display:flex;gap:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.cb-nav__tools a{color:var(--cb-ink);text-decoration:none}
