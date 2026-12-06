@@ -13,7 +13,8 @@ return esc(s)
 .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, t, u) { return '<a href="' + u + '">' + t + '</a>'; })
 .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-.replace(/\{email\}/g, '<a class="cb-mail" href="mailto:' + esc(cv('contato.email', 0)) + '">' + esc(cv('contato.email', 0)) + '</a>');
+.replace(/\{email\}/g, '<a class="cb-mail" href="mailto:' + esc(cv('contato.email', 0)) + '">' + esc(cv('contato.email', 0)) + '</a>')
+.replace(/\|/g, '<br>');
 }
 function tx(k) { return fmt(cv(k, 0)); }
 function paras(k) {
