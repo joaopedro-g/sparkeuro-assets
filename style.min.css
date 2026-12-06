@@ -459,3 +459,4 @@ html.cb-on #cb-header .cb-nav__tools a{color:var(--cb-ink)!important}
 .cb-nav__tools{display:flex;gap:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .cb-nav__tools a{color:var(--cb-ink);text-decoration:none}
 html.cb-on.cb-r-own #site-root,html.cb-on.cb-r-own #SITE_CONTAINER,html.cb-on.cb-r-own #SITE_HEADER,html.cb-on.cb-r-own #SITE_FOOTER{display:none!important}
+html.cb-on.cb-r-own #root{display:none!important}
